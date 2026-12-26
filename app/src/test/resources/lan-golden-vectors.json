@@ -1,0 +1,81 @@
+{
+  "protocol": "lb-lan-transfer/1",
+  "version": 1,
+  "notes": "size 和 sha256 针对完整文件明文；plain_hex 是从 offset 开始的切片（空文件为空字符串）。XOR 密钥只取决于 code、file_name（UTF-8 原始文件名）、size、sha256，与 offset 和目标落盘重命名无关。",
+  "algorithm": {
+    "key_derivation": "SHA-256( UTF8('lb-lan-transfer/1') || UTF8(code) || UTF8(name) || u64_le(size) || UTF8(ascii_lower_hex_sha256) )",
+    "key_length_bytes": 32,
+    "size_encoding": "u64 little-endian (8 bytes, unsigned)",
+    "sha256_encoding": "lowercase hex string of the whole plaintext file SHA-256 (64 ASCII chars)",
+    "cipher": "cipher[i] = plain[i] XOR key[(offset + i) mod 32]; offset is absolute byte offset in the file",
+    "chunk_size": 1048576, "legacy_chunk_size_accepted": 262144, "max_chunk_bytes": 1048576
+  },
+  "vectors": [
+    {
+      "label": "ascii-offset-0",
+      "code": "ABCD2345EF",
+      "file_name": "hello.txt",
+      "size": 15,
+      "sha256": "58113bf03ebe8a4eb8b1e148c5f4eed25807cc343919fb2dcbe78a9ce3761acd",
+      "offset": 0,
+      "plain_hex": "4c756e61746820426f78204c414e21",
+      "key_hex": "0733c95e487c4b95e453a735d64938b0a35f142b56234604074f22317a66c8b6",
+      "cipher_hex": "4b46a73f3c146bd78b2b8779970719"
+    },
+    {
+      "label": "chinese-space-parens-nonzero-offset",
+      "code": "K9M2P7Q4R8",
+      "file_name": "测试 文档(1).txt",
+      "size": 50,
+      "sha256": "7f508e1b2b1732239de616442539b1d42cf08c78a35f5fe9554edd9babb03e24",
+      "offset": 7,
+      "plain_hex": "bc8ce5b180e59f9fe7bd91efbc81e4b8ade6968720e69687e6a1a328312920e5",
+      "key_hex": "b10776f1a557de05e120cab989f1db15af16c75ce48b4e1815c4cc9f0a14e2dd",
+      "cipher_hex": "b96dc57b396c6e44f2128728e0656ff6b5f3524bbfec82653b10a45ec08c773b"
+    },
+    {
+      "label": "chinese-full-plaintext",
+      "code": "LUNATH8888",
+      "file_name": "手机 照片(2) 副本.jpg",
+      "size": 49,
+      "sha256": "e76a1767fba81fa5b910603037c222cfb3ce686956d243ee54999a433f59761c",
+      "offset": 0,
+      "plain_hex": "46414b452d4a5045472d5041594c4f41442de4b8ade69687e6b58be8af952d303132333435363738392d41424344454647",
+      "key_hex": "54d28a90f42ae114049266a2f6edf4d2a4e82724b44223596cf8d49c60538b65",
+      "cipher_hex": "1293c1d5d960b15143bf36e3afa1bb93e0c5c39c19a4b5de8a4d5f74cfc6a65565e0b9a4c11cd62c3dbf27e0b5a9b194e3"
+    },
+    {
+      "label": "offset-wrap-key-32-boundary-deterministic",
+      "code": "Z9Y8X7W6V5",
+      "file_name": "chunk.bin",
+      "size": 70000,
+      "sha256": "9dc177c2fde29dea8e7c29f7ddf147b7c449c99d049c62f3aac0a5933ecf76a3",
+      "offset": 31,
+      "plain_hex": "1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e",
+      "key_hex": "61be708a973674994b899865e205c1033e496f8bd75e2b55a3232c457ef52068",
+      "cipher_hex": "77419f52a9b31352be63a0b24ece28ef2c0e785db8e36b1d629b1a167e42c81e5721ff32c9d37332de03c0d22eae488f4c6e183dd8830b7d02fb7a761e22a87e"
+    },
+    {
+      "label": "binary-offset-nonzero",
+      "code": "ABCDEFGH2345",
+      "file_name": "数据 bin.bin",
+      "size": 15,
+      "sha256": "3ea5265542c07f380c21b234c577a483b2f6f89730ccdd2c6d0368235f09ff8c",
+      "offset": 5,
+      "plain_hex": "7f0a0d002a6310c8c9ca",
+      "key_hex": "53016a1592b41ec5c5939b732f385a233e279dccbe7aa54c8dbf768af2208592",
+      "cipher_hex": "cb14c8c5b9f863e7f190"
+    },
+    {
+      "label": "empty-file",
+      "code": "EMPTYFILE88",
+      "file_name": "空文件.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "offset": 0,
+      "plain_hex": "",
+      "key_hex": "19bff8cca4fb780dab9e9152e7d3882ad799eb6ca2375aeba9428bafa9d4d643",
+      "cipher_hex": ""
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+android {
+    namespace 'com.lunath.mobile'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.lunath.mobile'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+    buildTypes {
+        debug {
+            minifyEnabled false
+            shrinkResources false
+        }
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.debug
+        }
+    }
+    buildFeatures {
+        viewBinding false
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+}
+dependencies {
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'androidx.documentfile:documentfile:1.0.1'
+    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'com.google.zxing:core:3.5.3'
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    testImplementation 'junit:junit:4.13.2'
+}
