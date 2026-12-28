@@ -1,7 +1,7 @@
 # Lunath Box Android
 
 <p align="center">
-  <a href="https://gitcode.com/Lunath/Lunath_Box_Android"><img src="https://gitcode.com/Lunath/Lunath_Box_Android/star/badge.svg" alt="GitCode Stars"></a>
+  <a href="https://github.com/Lunath-lnt/Lunath_Box_Android"><img src="https://github.com/Lunath-lnt/Lunath_Box_Android/star/badge.svg" alt="GitCode Stars"></a>
   <img src="https://img.shields.io/badge/version-1.0.0-2dd4bf?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/platform-Android%207.0%2B-3ddc84?style=flat-square&logo=android" alt="Platform">
   <img src="https://img.shields.io/badge/minSdk-24-3ddc84?style=flat-square" alt="minSdk">
@@ -16,11 +16,11 @@ Lunath Box 官方 Android 客户端（应用包名 `com.lunath.mobile`），是�
 
 ## 下载与相关链接
 
-- GitCode 发行版下载：https://gitcode.com/Lunath/Lunath_Box_Android/releases/v1.0.0
+- GitCode 发行版下载：https://github.com/Lunath-lnt/Lunath_Box_Android/releases/tag/v1.0.0
 - 官方网站：https://box.lunath.cn/
 - 官网更新日志（可切换 Windows 端 / 安卓端视图）：https://box.lunath.cn/changelog.html
 - 手机版在线交互演示（无需安装即可体验界面）：https://box.lunath.cn/demo/mobile.html
-- Windows 桌面端仓库：https://gitcode.com/Lunath/Lunath_Box
+- Windows 桌面端仓库：https://github.com/Lunath-lnt/Lunath_Box
 
 ## 安装包校验
 
